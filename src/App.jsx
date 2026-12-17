@@ -3,10 +3,12 @@ import { Suspense, lazy } from 'react';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import SeoSchema from './components/SeoSchema';
+import PageMeta from './components/PageMeta';
 
 // Code-split each route into its own chunk so the first load only ships the
 // shell + the landing page, not the whole app (Stripe, calendar, admin, etc.).
 const Home = lazy(() => import('./pages/Home'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 const Book = lazy(() => import('./pages/Book'));
 const Confirm = lazy(() => import('./pages/Confirm'));
 const Memberships = lazy(() => import('./pages/Memberships'));
@@ -25,11 +27,13 @@ export default function App() {
   return (
     <>
       <SeoSchema />
+      <PageMeta />
       <Nav />
       <main className="page">
         <Suspense fallback={<div className="loading-center"><div className="spinner" /></div>}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="/book" element={<Book />} />
             <Route path="/memberships" element={<Memberships />} />
             <Route path="/confirm/:id" element={<Confirm />} />

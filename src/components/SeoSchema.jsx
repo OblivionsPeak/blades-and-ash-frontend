@@ -21,7 +21,7 @@ export default function SeoSchema() {
       '@type': 'HairSalon',
       name: s.business_name || 'Blades & Ash Studio',
       url: 'https://bladeandash.com',
-      image: 'https://bladeandash.com/og-image-v2.png',
+      image: 'https://bladeandash.com/og-image-v3.png',
       priceRange: '$$',
     };
 

@@ -19,6 +19,7 @@ export default function Nav() {
   const links = user
     ? [
         { to: '/book', label: 'Book' },
+        ...(isStaff ? [] : [{ to: '/gallery', label: 'Gallery' }]),
         { to: '/memberships', label: 'Memberships' },
         { to: '/forms', label: 'Forms' },
         ...(isStaff ? [{ to: '/dashboard', label: 'Dashboard' }] : []),
@@ -28,6 +29,7 @@ export default function Nav() {
     : [
         { to: '/', label: 'Home' },
         { to: '/book', label: 'Book' },
+        { to: '/gallery', label: 'Gallery' },
         { to: '/memberships', label: 'Memberships' },
         { to: '/forms', label: 'Forms' },
       ];

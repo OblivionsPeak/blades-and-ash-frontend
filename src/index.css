@@ -68,6 +68,28 @@ input, textarea, select { color: var(--text); }
 .btn-sm { padding: 8px 18px; font-size: 13px; }
 .btn-lg { padding: 16px 40px; font-size: 16px; }
 
+/* Visible keyboard focus (mouse and touch are unaffected) */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+/* Salon photos: the gallery page, and the strip under the home headline */
+.photo-grid, .photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+
+/* Home page service menu: one row per category, linking into booking */
+.menu-list { list-style: none; max-width: 760px; margin: 0 auto; border-top: 1px solid var(--border); }
+.menu-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 18px 4px; border-bottom: 1px solid var(--border); transition: border-color 0.2s;
+}
+.menu-row:hover { border-color: var(--accent); }
+.menu-name { font-family: 'Cormorant', serif; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.menu-row:hover .menu-name { color: var(--accent-soft); }
+.menu-count { font-family: 'Jost', sans-serif; font-weight: 300; color: var(--text-muted); font-size: 14px; margin-left: 12px; white-space: nowrap; }
+.menu-price { color: var(--accent); font-size: 16px; font-weight: 500; white-space: nowrap; }
+
 /* Form elements */
 .form-group { display: flex; flex-direction: column; gap: 6px; }
 .form-label { font-size: 13px; font-weight: 500; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -217,6 +239,9 @@ input, textarea, select { color: var(--text); }
 
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .photo-grid, .photo-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .menu-name { font-size: 23px; }
+  .menu-count { display: block; margin-left: 0; }
   .section { padding: 48px 0; }
   .container { padding: 0 16px; }
 }

@@ -1,7 +1,9 @@
+import { selectable } from '../selectable';
+
 export default function ServiceCard({ service, selected, onSelect }) {
   return (
     <div
-      onClick={() => onSelect && onSelect(service)}
+      {...selectable(onSelect && (() => onSelect(service)), selected)}
       style={{
         ...styles.card,
         ...(selected ? styles.cardSelected : {}),

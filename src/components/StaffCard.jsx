@@ -1,10 +1,12 @@
+import { selectable } from '../selectable';
+
 export default function StaffCard({ staff, selected, onSelect }) {
   const initials = staff.full_name
     ?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '?';
 
   return (
     <div
-      onClick={() => onSelect && onSelect(staff)}
+      {...selectable(onSelect && (() => onSelect(staff)), selected)}
       style={{
         ...styles.card,
         ...(selected ? styles.cardSelected : {}),

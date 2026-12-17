@@ -75,6 +75,7 @@ export default function Footer() {
 
         <div style={styles.links}>
           <Link to="/book" style={styles.link}>Book</Link>
+          <Link to="/gallery" style={styles.link}>Gallery</Link>
           <Link to="/memberships" style={styles.link}>Memberships</Link>
           <Link to="/forms" style={styles.link}>Client Forms</Link>
           <Link to="/policies" style={styles.link}>Policies</Link>
@@ -99,7 +100,7 @@ const styles = {
   hoursDays: { color: '#9A938A', display: 'inline-block', minWidth: 74, textAlign: 'right', marginRight: 8 },
   socialRow: { display: 'flex', gap: 18, marginTop: 2 },
   social: { color: '#C8A24B', fontSize: 13, textDecoration: 'none', letterSpacing: '0.05em' },
-  links: { display: 'flex', gap: 20 },
+  links: { display: 'flex', gap: '8px 20px', flexWrap: 'wrap', justifyContent: 'center' },
   link: { color: '#9A938A', fontSize: 13, textDecoration: 'none' },
   scissor: { color: '#C8A24B', fontSize: 20 },
   name: { fontFamily: "'Cormorant', serif", color: '#fff', fontSize: 16, letterSpacing: '0.1em' },

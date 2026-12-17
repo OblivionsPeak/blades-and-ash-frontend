@@ -1496,7 +1496,7 @@ export default function Admin() {
           </p>
           <p style={{ fontSize: 12, color: '#7d776d', lineHeight: 1.5, marginTop: -6 }}>
             Heads-up: every imported service starts at 60 min, which sets its booking length. Edit any that differ
-            (e.g. colour or highlights) afterward.
+            (e.g. color or highlights) afterward.
           </p>
           <textarea
             className="form-input form-textarea"

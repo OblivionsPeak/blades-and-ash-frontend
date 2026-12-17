@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
 import Calendar from 'react-calendar';
@@ -8,6 +8,7 @@ import { format, startOfDay } from 'date-fns';
 import { api } from '../api';
 import { apptItems, groupServicesByCategory } from '../utils';
 import { useAuth } from '../AuthContext';
+import { selectable } from '../selectable';
 import ServiceCard from '../components/ServiceCard';
 import StaffCard from '../components/StaffCard';
 import TimeSlotPicker from '../components/TimeSlotPicker';
@@ -28,6 +29,7 @@ const CANCELLATION_POLICY = 'Cancellations made less than 72 hours before your a
 export default function Book() {
   const { user, profile, session } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [step, setStep] = useState(0);
   const [services, setServices] = useState([]);
@@ -106,7 +108,9 @@ export default function Book() {
     // services.length guard matters: with no services yet, groupServicesByCategory
     // still returns one empty null-category group, which must not lock in state.
     if (openCats !== null || services.length === 0) return;
-    setOpenCats(new Set([serviceGroups[0].category || 'all']));
+    // Links from the home page can ask for a category (/book?category=Color).
+    const wanted = serviceGroups.find(g => g.category && g.category === searchParams.get('category'));
+    setOpenCats(new Set([(wanted || serviceGroups[0]).category || 'all']));
   }, [services, serviceGroups, openCats]);
 
   function toggleCat(name) {
@@ -255,8 +259,8 @@ export default function Book() {
         {/* Progress bar */}
         <div className="book-progress" style={styles.progress}>
           {stepKeys.map((key, i) => (
-            <div key={key} style={styles.stepWrap}>
-              <div style={{ ...styles.stepDot, ...(i <= step ? styles.stepDotActive : {}) }}>
+            <div key={key} style={styles.stepWrap} aria-current={i === step ? 'step' : undefined}>
+              <div style={{ ...styles.stepDot, ...(i < step ? styles.stepDotDone : i === step ? styles.stepDotActive : {}) }}>
                 {i < step ? '✓' : i + 1}
               </div>
               <span className="book-step-label" style={{ ...styles.stepLabel, ...(i === step ? styles.stepLabelActive : {}) }}>
@@ -354,7 +358,7 @@ export default function Book() {
               <h2 style={styles.stepTitle}>Choose a Stylist</h2>
               <div className="grid-2" style={{ marginTop: 20 }}>
                 <div
-                  onClick={() => setSelectedStaff(null)}
+                  {...selectable(() => setSelectedStaff(null), selectedStaff === null)}
                   style={{ ...styles.noPreference, ...(selectedStaff === null ? styles.noPreferenceSelected : {}) }}
                 >
                   <span style={{ fontSize: 28 }}>🎲</span>
@@ -625,7 +629,8 @@ const styles = {
     background: '#16161A', display: 'flex', alignItems: 'center', justifyContent: 'center',
     fontSize: 13, fontWeight: 700, color: '#9A938A', transition: 'all 0.2s',
   },
-  stepDotActive: { background: '#0E0E10', border: '2px solid #0E0E10', color: '#C8A24B' },
+  stepDotDone: { border: '2px solid #C8A24B', color: '#C8A24B' },
+  stepDotActive: { background: '#C8A24B', border: '2px solid #C8A24B', color: '#0E0E10' },
   stepLabel: { fontSize: 11, color: '#9A938A', letterSpacing: '0.04em', textAlign: 'center' },
   stepLabelActive: { color: '#EDE7DB', fontWeight: 600 },
   card: { background: '#16161A', borderRadius: 16, padding: 32, boxShadow: '0 4px 24px rgba(0,0,0,0.08)' },
